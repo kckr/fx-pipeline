@@ -1,0 +1,40 @@
+# fxpipe settings. Command-line flags (--db, --config) override the paths below.
+
+[source]
+code           = "ECB_EXR"
+name           = "ECB euro foreign exchange reference rates"
+publisher      = "European Central Bank"
+api_url        = "https://data-api.ecb.europa.eu/service/data/EXR"
+docs_url       = "https://data.ecb.europa.eu/help/api/data"
+pivot_currency = "EUR"   # the ECB quotes every rate as units of currency per 1 EUR
+
+[scope]
+reporting_currency = "NOK"   # default target currency in the report and example queries
+# Every combination of these currencies is exposed. To add one, add a row (ISO 4217) and run again.
+currencies = [
+  { code = "NOK", numeric = 578, name = "Norwegian krone", minor_units = 2 },
+  { code = "EUR", numeric = 978, name = "Euro",            minor_units = 2 },
+  { code = "SEK", numeric = 752, name = "Swedish krona",   minor_units = 2 },
+  { code = "PLN", numeric = 985, name = "Polish zloty",    minor_units = 2 },
+  { code = "RON", numeric = 946, name = "Romanian leu",    minor_units = 2 },
+  { code = "DKK", numeric = 208, name = "Danish krone",    minor_units = 2 },
+  { code = "CZK", numeric = 203, name = "Czech koruna",    minor_units = 2 },
+]
+
+[load]
+default_start = "2015-01-01"  # first run (empty database) loads from here to today
+lookback_days = 10            # later runs re-read this many days before the last loaded date
+restatements  = "block"       # "block" or "apply": what to do when the source changes a rate already loaded
+
+[http]
+timeout_s = 60
+retries   = 5
+
+[quality]
+max_daily_move_pct       = 8.0           # warn when a currency moves more than this in one business day
+max_missed_business_days = 0             # warn when TARGET business days before today have no rate
+earliest_valid_date      = "1999-01-04"  # first ECB reference rate
+
+[paths]
+db      = "data/fx.duckdb"   # the Delta Lake folder and the report are named after this file
+raw_dir = "data/raw"
