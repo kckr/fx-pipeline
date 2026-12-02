@@ -92,7 +92,7 @@ def run_load(
         if from_file is not None:
             mode, w_start, w_end = "file", start, end
         else:
-            mode, w_start, w_end = resolve_window(con, cfg, start, end, today) # if not file then resolves window
+            mode, w_start, w_end = resolve_window(con, cfg, start, end, today)  # if not file then resolves window
         result = LoadResult(run_id, mode, w_start, w_end)
         con.execute(
             "INSERT INTO ops.load_run (run_id, source_code, mode, status, started_at, window_start, window_end)"
