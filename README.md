@@ -19,8 +19,7 @@ flowchart LR
     ECB -.->|monthly and annual averages| REC
 ```
 
-Design decisions and trade-offs: [`docs/DESIGN_NOTE.md`](docs/DESIGN_NOTE.md) (one page), with one decision record
-per choice in [`docs/adr/`](docs/adr/). Every table and column: [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md),
+Every table and column: [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md),
 generated from the schema.
 
 ## Quick start
