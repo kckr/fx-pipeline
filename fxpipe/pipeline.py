@@ -20,7 +20,7 @@ from .logs import RUN_ID
 
 log = logging.getLogger(__name__)
 
-"""LoadResult: in-memory run state"""
+
 @dataclass
 class LoadResult:
     run_id: str
