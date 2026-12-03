@@ -15,7 +15,7 @@ warehouse with the ECB's own averages and build an offline HTML report. Running 
   seven currencies, so cross rates agree with each other. About 18,000 rows. Rejected: wrappers of the same data,
   six central banks with six fixing times, licensed feeds. 
 - **Storage: one DuckDB file with versioned migrations.** Real SQL with constraints and no server; the file
-  opens read-only in any DuckDB from 2.0 on, because the storage format is pinned. Rejected: SQLite (no DECIMAL,
+  opens read-only in any DuckDB from 1.0 on, because the storage format is pinned. Rejected: SQLite (no DECIMAL,
   no as-of join), PostgreSQL or SQL Server (a server for no gain at this size). 
 - **Model: store the six published rates, derive every pair in views.** One source of truth, consistent
   triangles, and a new currency is one line of config. Natural keys (ISO code, date) join to anything, one rate
